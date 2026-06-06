@@ -118,15 +118,3 @@ npm run start
 
 Project backend saat ini dijalankan langsung dengan `ts-node`. Untuk production, gunakan process manager seperti PM2 dan pastikan Redis serta `.env` sudah tersedia.
 
-## Catatan Keamanan Repository
-
-File berikut sengaja diabaikan oleh Git:
-
-- `.env` dan semua variasinya
-- `node_modules/`
-- `.next/`, build output, cache, log
-- database SQLite lokal Prisma
-- upload, result, debug screenshot/media
-- data session, cookies, dan storage state browser
-- file Markdown catatan internal selain `README.md`
-- konfigurasi lokal AI assistant/editor
