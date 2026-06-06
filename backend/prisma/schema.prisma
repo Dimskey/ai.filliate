@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  sessionCookie String   // Storing JSON stringified cookies
+  limitSisa     Int      @default(3) // Default limit is 3 videos per day
+  limitResetAt  DateTime? // When the 24-hour limit will be reset
+  statusAktif   Boolean  @default(true)
+  sessionStatus String   @default("Unknown") // Unknown, Valid, Expired, LoginRequired, Checking, Error
+  sessionCheckedAt DateTime?
+  lastLoginRequiredAt DateTime?
+  lastSuccessfulRunAt DateTime?
+  lastSessionError String?
+  profilePath String?
+  tasks         Task[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Task {
+  id              String   @id @default(uuid())
+  masterVideoPath String
+  imagePath       String
+  prompt          String
+  status          String   @default("Pending") // Pending, Processing, Done, Error, Limit
+  currentStep     String?
+  errorType       String?
+  errorMessage    String?
+  errorScreenshotPath String?
+  startedAt       DateTime?
+  finishedAt      DateTime?
+  lastHeartbeatAt DateTime?
+  inputFilesCleanedAt DateTime?
+  resultFileCleanedAt DateTime?
+  debugFilesCleanedAt DateTime?
+  retryCount      Int      @default(0)
+  batchId         String?
+  assignedAccount Account? @relation(fields: [accountId], references: [id])
+  accountId       String?
+  resultVideoPath String?
+  events          TaskEvent[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+model TaskEvent {
+  id        String   @id @default(uuid())
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  level     String   // info, warning, error
+  step      String?
+  message   String
+  metadata  String?
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,77 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Build output and caches
+dist/
+build/
+out/
+.next/
+**/.next/
+.turbo/
+.vercel/
+coverage/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data, database, uploads, and generated media
+backend/prisma/*.db
+backend/prisma/*.db-journal
+backend/prisma/*.db-wal
+backend/prisma/*.db-shm
+backend/uploads/
+backend/results/
+backend/debug/
+backend/*.png
+
+# Browser/session data
+**/sessions/
+**/session/
+**/.sessions/
+**/user-data/
+**/user_data/
+**/browser-data/
+**/playwright/.auth/
+**/storageState*.json
+**/*session*.json
+**/*cookies*.json
+
+# Markdown docs/notes except repository READMEs
+*.md
+!README.md
+!**/README.md
+
+# Kilo/AI assistant local data
+.kilo/
+.kilocode/
+.opencode/
+AGENTS.md
+CLAUDE.md
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
